@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { IdleStudyQuest } from "@/components/idle-study-quest";
 
 export const metadata: Metadata = {
-  title: "Idle Study Quest",
-  description: "Um jogo incremental textual para estudar programação com XP, níveis e marcos.",
+  title: "Quest Study",
+  description: "Jogo incremental textual para estudar programação com XP, níveis e missões.",
 };
 
 export default function JogoEstudosPage() {

@@ -16,7 +16,7 @@ type SaveState = {
   notes: string[];
 };
 
-const STORAGE_KEY = "idle-study-quest-v2";
+const STORAGE_KEY = "quest-study-v1";
 const BASE_MAX_ENERGY = 5;
 const LEVELS = [0, 60, 150, 280, 450, 700];
 
@@ -381,7 +381,7 @@ export function IdleStudyQuest() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="space-y-4">
               <div className="inline-flex rounded-full border border-border bg-background px-3 py-1 text-[0.7rem] font-semibold uppercase tracking-[0.25em] text-muted-foreground">
-                Idle Study Quest
+                Quest Study
               </div>
 
               <div className="space-y-2">
