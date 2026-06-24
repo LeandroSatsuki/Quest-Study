@@ -267,6 +267,32 @@ export function IdleStudyQuest() {
     return "Acerte um desafio sem ajuda e desbloqueie o domínio.";
   }, [level]);
 
+  const hasUpgrade = Object.values(state.upgrades).some(Boolean);
+  const dailyQuests = [
+    {
+      title: "Treino básico",
+      detail: "Faça 2 sessões de estudo.",
+      reward: "+20 XP",
+      done: state.sessions >= 2,
+      progress: Math.min(state.sessions, 2) / 2,
+    },
+    {
+      title: "Mente ativa",
+      detail: "Chegue a 100 XP acumulados.",
+      reward: "+30 XP",
+      done: state.xp >= 100,
+      progress: Math.min(state.xp, 100) / 100,
+    },
+    {
+      title: "Primeiro upgrade",
+      detail: "Compre qualquer melhoria na loja.",
+      reward: "+50 moedas",
+      done: hasUpgrade,
+      progress: hasUpgrade ? 1 : 0,
+    },
+  ] as const;
+  const dailyQuestDoneCount = dailyQuests.filter((quest) => quest.done).length;
+
   function pushNote(text: string) {
     setState((current) => ({
       ...current,
@@ -457,6 +483,43 @@ export function IdleStudyQuest() {
               <div className="mt-5 rounded-2xl border border-border bg-background p-4">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">Missão atual</p>
                 <p className="mt-2 text-sm leading-7 text-foreground/80">{currentMission}</p>
+              </div>
+            </div>
+
+            <div className="rounded-[2rem] border border-border bg-card p-6 shadow-sm">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.24em] text-muted-foreground">Missões do dia</p>
+                  <h2 className="mt-2 font-heading text-2xl font-semibold">Complete o trio e ganhe bônus</h2>
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  {dailyQuestDoneCount}/3 concluídas hoje.
+                </p>
+              </div>
+
+              <div className="mt-5 space-y-3">
+                {dailyQuests.map((quest) => (
+                  <div
+                    key={quest.title}
+                    className={`rounded-2xl border p-4 ${quest.done ? "border-accent bg-accent/15" : "border-border bg-background"}`}
+                  >
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <p className="text-sm font-semibold">{quest.title}</p>
+                        <p className="mt-1 text-sm leading-6 text-muted-foreground">{quest.detail}</p>
+                      </div>
+                      <span className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+                        {quest.reward}
+                      </span>
+                    </div>
+                    <div className="mt-3 h-2 overflow-hidden rounded-full bg-muted">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${quest.done ? "bg-accent" : "bg-primary"}`}
+                        style={{ width: `${Math.max(0, Math.min(100, Math.round(quest.progress * 100)))}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
