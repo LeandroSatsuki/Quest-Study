@@ -25,6 +25,13 @@ export function HomeLanding() {
               <span aria-hidden="true">♛</span>
               Premium
             </Link>
+
+            <Link
+              href="/jogo-estudos"
+              className="hidden rounded-full border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground/80 transition hover:bg-muted md:inline-flex"
+            >
+              Jogo de estudos
+            </Link>
           </div>
         </div>
       </header>
