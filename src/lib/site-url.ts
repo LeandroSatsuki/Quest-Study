@@ -8,6 +8,11 @@ export function getSiteUrl() {
     return trimTrailingSlash(configuredSiteUrl);
   }
 
+  const netlifyDeployUrl = process.env.DEPLOY_PRIME_URL?.trim();
+  if (netlifyDeployUrl) {
+    return trimTrailingSlash(netlifyDeployUrl);
+  }
+
   const netlifySiteUrl = process.env.URL?.trim();
   if (netlifySiteUrl) {
     return trimTrailingSlash(netlifySiteUrl);
