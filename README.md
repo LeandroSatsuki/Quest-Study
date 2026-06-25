@@ -1,8 +1,17 @@
-# Quest Study
+# Quest Study v1
 
-Um jogo incremental textual para estudar programação com XP, níveis, energia, missões diárias e desbloqueios.
+Quest Study v1 é uma base limpa para uma plataforma de programação com trilhas, tarefas, XP e progresso visível por exercício.
 
-## Desenvolvimento
+## O que este repo entrega
+
+- Página inicial com visão clara do produto
+- Rota `/jogo-estudos` com a primeira versão jogável
+- Exercícios com múltipla escolha, texto e código
+- Progresso por módulo, XP, moedas, energia e streak
+- Feedback imediato após cada tarefa
+- Persistência local no navegador
+
+## Rodar localmente
 
 ```bash
 npm install
@@ -18,5 +27,5 @@ npm run start
 
 ## Rotas
 
-- `/` — página inicial
-- `/jogo-estudos` — jogo principal
+- `/` — entrada do produto
+- `/jogo-estudos` — versão jogável da plataforma

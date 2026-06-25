@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { IdleStudyQuest } from "@/components/idle-study-quest";
+import { QuestStudyV1 } from "@/components/quest-study-v1";
 
 export const metadata: Metadata = {
-  title: "Quest Study",
-  description: "Jogo incremental textual para estudar programação com XP, níveis e missões.",
+  title: "Quest Study v1 | Jogo de Estudos",
+  description: "Primeira versão jogável do Quest Study com trilhas, exercícios e progresso visível.",
 };
 
-export default function JogoEstudosPage() {
-  return <IdleStudyQuest />;
+export default function StudyGamePage() {
+  return <QuestStudyV1 />;
 }
